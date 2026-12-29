@@ -1,0 +1,91 @@
+package com.glasshome.tv
+
+import android.accessibilityservice.AccessibilityService
+import android.content.Intent
+import android.os.Handler
+import android.os.Looper
+import android.view.KeyEvent
+import android.view.accessibility.AccessibilityEvent
+
+class HomeGuardAccessibilityService : AccessibilityService() {
+
+    private lateinit var transitionOverlay: TransitionOverlay
+    private lateinit var sidePanelOverlay: SidePanelOverlay
+    private val handler = Handler(Looper.getMainLooper())
+    private var lastPackage: String = ""
+    private var longPressFired = false
+    private var holdRunnable: Runnable? = null
+
+    override fun onServiceConnected() {
+        super.onServiceConnected()
+        Prefs.init(this)
+        transitionOverlay = TransitionOverlay(this)
+        sidePanelOverlay = SidePanelOverlay(this)
+    }
+
+    override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+        if (event?.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
+        val pkg = event.packageName?.toString() ?: return
+        if (pkg == packageName || pkg == "android" || pkg == "com.android.systemui") return
+
+        val stockPkg = Prefs.stockLauncherPackage
+        // Bounce straight back if TV forces original launcher
+        if (stockPkg.isNotBlank() && pkg == stockPkg) {
+            val backHome = Intent(this, MainActivity::class.java).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            }
+            startActivity(backHome)
+            return
+        }
+
+        if (pkg != lastPackage) {
+            lastPackage = pkg
+            transitionOverlay.flash()
+        }
+    }
+
+    override fun onKeyEvent(event: KeyEvent?): Boolean {
+        if (event == null) return false
+        // Never block standard TV remote navigation or Back
+        when (event.keyCode) {
+            KeyEvent.KEYCODE_DPAD_UP,
+            KeyEvent.KEYCODE_DPAD_DOWN,
+            KeyEvent.KEYCODE_DPAD_LEFT,
+            KeyEvent.KEYCODE_DPAD_RIGHT,
+            KeyEvent.KEYCODE_DPAD_CENTER,
+            KeyEvent.KEYCODE_ENTER,
+            KeyEvent.KEYCODE_BACK -> return false
+        }
+        if (event.keyCode == Prefs.sidePanelKeyCode) {
+            if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+                longPressFired = false
+                holdRunnable?.let { handler.removeCallbacks(it) }
+                holdRunnable = Runnable {
+                    longPressFired = true
+                    sidePanelOverlay.toggle()
+                }
+                handler.postDelayed(holdRunnable!!, 550L)
+                return false
+            }
+            if (event.action == KeyEvent.ACTION_UP) {
+                holdRunnable?.let { handler.removeCallbacks(it) }
+                holdRunnable = null
+                if (longPressFired) {
+                    longPressFired = false
+                    return true
+                }
+            }
+        }
+        return false
+    }
+
+    override fun onInterrupt() {
+        if (::sidePanelOverlay.isInitialized) sidePanelOverlay.dismiss()
+        if (::transitionOverlay.isInitialized) transitionOverlay.removeQuietly()
+    }
+
+    override fun onDestroy() {
+        onInterrupt()
+        super.onDestroy()
+    }
+}

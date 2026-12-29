@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GlassHome TV</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_apps">Apps</string>
+    <string name="tab_inputs">Inputs</string>
+    <string name="tab_files">Files</string>
+    <string name="tab_cleaner">Cleaner</string>
+    <string name="tab_settings">Settings</string>
+
+    <string name="row_favorites">Favorites</string>
+    <string name="row_recent">Recently Opened</string>
+    <string name="row_all_apps">All Apps</string>
+    <string name="empty_favorites">Hold OK on any app to pin it here.</string>
+    <string name="empty_recent">Apps you open will appear here.</string>
+
+    <string name="action_open">Open</string>
+    <string name="action_favorite">Add to Favorites</string>
+    <string name="action_unfavorite">Remove Favorite</string>
+    <string name="action_move_left">Move Left</string>
+    <string name="action_move_right">Move Right</string>
+    <string name="action_hide">Hide App</string>
+    <string name="action_unhide_all">Restore Hidden Apps</string>
+    <string name="action_app_info">App Info</string>
+    <string name="action_uninstall">Uninstall</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete Selected</string>
+
+    <string name="side_panel_title">Quick Panel</string>
+    <string name="side_recent">Recent</string>
+    <string name="keeper_channel_name">GlassHome Helper</string>
+    <string name="keeper_notification_title">GlassHome TV is active</string>
+    <string name="keeper_notification_text">Keeping remote quick panel and low-storage watch ready.</string>
+    <string name="accessibility_service_desc">Returns to GlassHome if the TV opens the stock launcher, opens the quick side panel when holding the chosen remote button, and shows a brief 250ms glass transition fade.</string>
+
+    <string name="low_storage_warning">Low storage: %1$s free. Open Cleaner to free up space.</string>
+    <string name="wifi_connected">Wi-Fi</string>
+    <string name="wifi_offline">Offline</string>
+
+    <string name="inputs_title">TV Inputs (HDMI / AV)</string>
+    <string name="inputs_empty">No hardware inputs reported by TvInputManager.</string>
+
+    <string name="files_title">USB &amp; Local Files</string>
+    <string name="files_up">Up One Folder</string>
+    <string name="files_empty">No mounted USB drives or files found.</string>
+    <string name="files_no_video_app">No video player installed to open this file.</string>
+
+    <string name="cleaner_title">Measured RAM &amp; Storage Cleaner</string>
+    <string name="cleaner_free_ram">Free RAM: %1$s / %2$s</string>
+    <string name="cleaner_free_storage">Free Storage: %1$s / %2$s</string>
+    <string name="cleaner_stop_bg">Stop Background Apps</string>
+    <string name="cleaner_bg_result">Stopped %1$d process(es). RAM before: %2$s → after: %3$s</string>
+    <string name="cleaner_scan_files">Scan APKs, Temp &amp; Large Files</string>
+    <string name="cleaner_no_files">No APK installers, temp files, or files over 50 MB found.</string>
+    <string name="cleaner_confirm_delete">Delete %1$d selected file(s) (%2$s)? This cannot be undone.</string>
+    <string name="cleaner_deleted_result">Deleted %1$d file(s). Storage before: %2$s → after: %3$s</string>
+    <string name="cleaner_app_cache_btn">Open App Info (Clear Cache)</string>
+    <string name="cleaner_adb_hint">ADB cache trim command (no root needed):
+adb shell pm trim-caches 1G</string>
+
+    <string name="settings_title">GlassHome Settings &amp; Safety</string>
+    <string name="settings_mode_glass">Display Mode: Glass (cached low-res blur)</string>
+    <string name="settings_mode_lite">Display Mode: Lite (flat, fastest)</string>
+    <string name="settings_language">Language: English / বাংলা</string>
+    <string name="settings_trigger_key">Side Panel Hold Key: %1$s</string>
+    <string name="settings_pick_wallpaper">Pick Wallpaper Image</string>
+    <string name="settings_open_android">Open Android Settings</string>
+    <string name="settings_return_stock">Return to Original Launcher</string>
+    <string name="settings_overlays_toggle">250ms Transition Overlay: %1$s</string>
+    <string name="settings_wifi_sync">Phone Wi-Fi Wallpaper Sync: %1$s (%2$s)</string>
+    <string name="wifi_sync_enabled_toast">Open %1$s on your phone (same Wi-Fi)</string>
+    <string name="wifi_sync_disabled_toast">Phone Wi-Fi Wallpaper Sync turned OFF</string>
+    <string name="settings_manage_apps">Choose Apps for Home Screen</string>
+    <string name="manage_apps_title">Select Apps Shown on Home</string>
+    <string name="action_save">Save</string>
+    <string name="settings_crash_notice">Recovered in Lite mode after 2 consecutive crashes.</string>
+    <string name="on">ON</string>
+    <string name="off">OFF</string>
+</resources>

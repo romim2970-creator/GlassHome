@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="290dp"
+    android:layout_height="match_parent"
+    android:gravity="center_vertical"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="18dp"
+        android:text="@string/side_panel_title"
+        android:textColor="@color/text_primary"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <Button
+        android:id="@+id/spHome"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_action_button"
+        android:text="@string/tab_home"
+        android:textAllCaps="false"
+        android:textColor="@color/text_primary" />
+
+    <Button
+        android:id="@+id/spApps"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_action_button"
+        android:text="@string/tab_apps"
+        android:textAllCaps="false"
+        android:textColor="@color/text_primary" />
+
+    <Button
+        android:id="@+id/spRecent"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_action_button"
+        android:text="@string/side_recent"
+        android:textAllCaps="false"
+        android:textColor="@color/text_primary" />
+
+    <Button
+        android:id="@+id/spInputs"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_action_button"
+        android:text="@string/tab_inputs"
+        android:textAllCaps="false"
+        android:textColor="@color/text_primary" />
+
+    <Button
+        android:id="@+id/spCleaner"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_action_button"
+        android:text="@string/tab_cleaner"
+        android:textAllCaps="false"
+        android:textColor="@color/text_primary" />
+
+    <Button
+        android:id="@+id/spSettings"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:background="@drawable/bg_action_button"
+        android:text="@string/tab_settings"
+        android:textAllCaps="false"
+        android:textColor="@color/text_primary" />
+</LinearLayout>

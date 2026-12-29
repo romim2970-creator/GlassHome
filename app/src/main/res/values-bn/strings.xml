@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GlassHome TV</string>
+    <string name="tab_home">হোম</string>
+    <string name="tab_apps">অ্যাপস</string>
+    <string name="tab_inputs">ইনপুট</string>
+    <string name="tab_files">ফাইলস</string>
+    <string name="tab_cleaner">ক্লিনার</string>
+    <string name="tab_settings">সেটিংস</string>
+
+    <string name="row_favorites">প্রিয় অ্যাপ</string>
+    <string name="row_recent">সর্বশেষ খোলা</string>
+    <string name="row_all_apps">সব অ্যাপ</string>
+    <string name="empty_favorites">যেকোনো অ্যাপে OK ধরে রেখে এখানে পিন করুন।</string>
+    <string name="empty_recent">আপনি যে অ্যাপ খুলবেন তা এখানে দেখা যাবে।</string>
+
+    <string name="action_open">খুলুন</string>
+    <string name="action_favorite">প্রিয়তে যোগ করুন</string>
+    <string name="action_unfavorite">প্রিয় থেকে সরান</string>
+    <string name="action_move_left">বামে সরান</string>
+    <string name="action_move_right">ডানে সরান</string>
+    <string name="action_hide">লুকান</string>
+    <string name="action_unhide_all">লুকানো অ্যাপ ফিরিয়ে আনুন</string>
+    <string name="action_app_info">অ্যাপ তথ্য</string>
+    <string name="action_uninstall">আনইনস্টল</string>
+    <string name="action_cancel">বাতিল</string>
+    <string name="action_delete">নির্বাচিত মুছুন</string>
+
+    <string name="side_panel_title">দ্রুত প্যানেল</string>
+    <string name="side_recent">সাম্প্রতিক</string>
+    <string name="keeper_channel_name">GlassHome সহায়ক</string>
+    <string name="keeper_notification_title">GlassHome TV চালু আছে</string>
+    <string name="keeper_notification_text">রিমোট সাইড প্যানেল ও স্টোরেজ নজরদারি সক্রিয়।</string>
+    <string name="accessibility_service_desc">টিভি আগের লঞ্চার খুললে GlassHome-এ ফিরিয়ে আনে, নির্বাচিত বাটন ধরে রাখলে সাইড প্যানেল খোলে, এবং অ্যাপ বদলালে ২৫০ms হালকা গ্লাস ফেড দেখায়।</string>
+
+    <string name="low_storage_warning">স্টোরেজ কম: %1$s খালি। জায়গা খালি করতে ক্লিনার খুলুন।</string>
+    <string name="wifi_connected">ওয়াই-ফাই</string>
+    <string name="wifi_offline">অফলাইন</string>
+
+    <string name="inputs_title">টিভি ইনপুট (HDMI / AV)</string>
+    <string name="inputs_empty">TvInputManager থেকে কোনো হার্ডওয়্যার ইনপুট পাওয়া যায়নি।</string>
+
+    <string name="files_title">USB ও লোকাল ফাইল</string>
+    <string name="files_up">আগের ফোল্ডার</string>
+    <string name="files_empty">কোনো USB ড্রাইভ বা ফাইল পাওয়া যায়নি।</string>
+    <string name="files_no_video_app">এই ভিডিও খোলার মতো কোনো প্লেয়ার পাওয়া যায়নি।</string>
+
+    <string name="cleaner_title">প্রকৃত RAM ও স্টোরেজ ক্লিনার</string>
+    <string name="cleaner_free_ram">খালি RAM: %1$s / %2$s</string>
+    <string name="cleaner_free_storage">খালি স্টোরেজ: %1$s / %2$s</string>
+    <string name="cleaner_stop_bg">ব্যাকগ্রাউন্ড অ্যাপ বন্ধ করুন</string>
+    <string name="cleaner_bg_result">%1$dটি প্রসেস বন্ধ হয়েছে। আগে RAM: %2$s → পরে: %3$s</string>
+    <string name="cleaner_scan_files">APK, টেম্প ও বড় ফাইল খুঁজুন</string>
+    <string name="cleaner_no_files">কোনো APK, টেম্প বা ৫০ MB-এর বড় ফাইল পাওয়া যায়নি।</string>
+    <string name="cleaner_confirm_delete">%1$dটি ফাইল (%2$s) মুছতে চান? এটি ফেরানো যাবে না।</string>
+    <string name="cleaner_deleted_result">%1$dটি ফাইল মুছেছে। আগে স্টোরেজ: %2$s → পরে: %3$s</string>
+    <string name="cleaner_app_cache_btn">অ্যাপ তথ্য খুলুন (ক্যাশ মুছুন)</string>
+    <string name="cleaner_adb_hint">রুট ছাড়া ক্যাশ পরিষ্কারের ADB কমান্ড:
+adb shell pm trim-caches 1G</string>
+
+    <string name="settings_title">সেটিংস ও নিরাপত্তা</string>
+    <string name="settings_mode_glass">ডিসপ্লে মোড: গ্লাস (ক্যাশড ব্লার)</string>
+    <string name="settings_mode_lite">ডিসপ্লে মোড: লাইট (সবচেয়ে দ্রুত)</string>
+    <string name="settings_language">ভাষা: বাংলা / English</string>
+    <string name="settings_trigger_key">সাইড প্যানেল বাটন: %1$s</string>
+    <string name="settings_pick_wallpaper">ওয়ালপেপার নির্বাচন করুন</string>
+    <string name="settings_open_android">অ্যান্ড্রয়েড সেটিংস খুলুন</string>
+    <string name="settings_return_stock">আগের লঞ্চারে ফিরে যান</string>
+    <string name="settings_overlays_toggle">২৫০ms ট্রানজিশন ওভারলে: %1$s</string>
+    <string name="settings_wifi_sync">ফোন Wi-Fi ওয়ালপেপার সিঙ্ক: %1$s (%2$s)</string>
+    <string name="wifi_sync_enabled_toast">একই Wi-Fi-এ ফোন থেকে খুলুন: %1$s</string>
+    <string name="wifi_sync_disabled_toast">ফোন Wi-Fi ওয়ালপেপার সিঙ্ক বন্ধ হয়েছে</string>
+    <string name="settings_manage_apps">হোম স্ক্রিনে কোন অ্যাপ থাকবে বেছে নিন</string>
+    <string name="manage_apps_title">হোম UI-তে দেখানোর অ্যাপ নির্বাচন</string>
+    <string name="action_save">সেভ করুন</string>
+    <string name="settings_crash_notice">পরপর ২ বার ক্র্যাশের পর লাইট মোডে চালু হয়েছে।</string>
+    <string name="on">চালু</string>
+    <string name="off">বন্ধ</string>
+</resources>
