@@ -34,6 +34,7 @@
     <string name="accessibility_service_desc">Returns to GlassHome if the TV opens the stock launcher, opens the quick side panel when holding the chosen remote button, and shows a brief 250ms glass transition fade.</string>
 
     <string name="low_storage_warning">Low storage: %1$s free. Open Cleaner to free up space.</string>
+    <string name="low_storage_compact">%1$s free · Cleaner</string>
     <string name="wifi_connected">Wi-Fi</string>
     <string name="wifi_offline">Offline</string>
 
@@ -58,7 +59,7 @@
     <string name="cleaner_adb_hint">ADB cache trim command (no root needed):
 adb shell pm trim-caches 1G</string>
 
-    <string name="settings_title">GlassHome Settings &amp; Safety</string>
+    <string name="settings_title">GlassHome Settings (v1.1)</string>
     <string name="settings_mode_glass">Display Mode: Glass (cached low-res blur)</string>
     <string name="settings_mode_lite">Display Mode: Lite (flat, fastest)</string>
     <string name="settings_language">Language: English / বাংলা</string>

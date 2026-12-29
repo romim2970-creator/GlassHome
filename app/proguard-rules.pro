@@ -2,4 +2,5 @@
 -keep public class com.glasshome.tv.BootReceiver { *; }
 -keep public class com.glasshome.tv.KeeperForegroundService { *; }
 -keep public class com.glasshome.tv.MainActivity { *; }
+-keep public class com.glasshome.tv.RoundedTileLayout { *; }
 -keep public class com.glasshome.tv.WallpaperSyncServer { *; }

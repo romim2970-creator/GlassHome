@@ -38,11 +38,14 @@ class MainActivity : AppCompatActivity() {
     private lateinit var blurredStrip: ImageView
     private lateinit var heroTitle: TextView
     private lateinit var heroSubtitle: TextView
+    private lateinit var btnHeroOpen: Button
     private lateinit var clockText: TextView
     private lateinit var dateText: TextView
     private lateinit var wifiText: TextView
-    private lateinit var lowStorageBanner: TextView
     private lateinit var expandOverlay: View
+    private lateinit var homeWallpaperSpacer: View
+    private lateinit var favSection: View
+    private lateinit var recentSection: View
 
     private lateinit var homeScroll: View
     private lateinit var appsGridContainer: View
@@ -56,6 +59,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var appsGridAdapter: TileAdapter
 
     private var allApps: List<TvAppItem> = emptyList()
+    private var currentHeroApp: TvAppItem? = null
     private var currentDir: File? = null
     private var currentCleanables: List<CleanableFile> = emptyList()
     private var activeTab: String = "home"
@@ -102,7 +106,6 @@ class MainActivity : AppCompatActivity() {
         handleIncomingIntent(intent)
         refreshApps()
         updateClockAndWifi()
-        checkLowStorage()
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -124,7 +127,6 @@ class MainActivity : AppCompatActivity() {
         )
         refreshApps()
         updateClockAndWifi()
-        checkLowStorage()
     }
 
     override fun onPause() {
@@ -161,11 +163,14 @@ class MainActivity : AppCompatActivity() {
         blurredStrip = findViewById(R.id.blurredBackdrop)
         heroTitle = findViewById(R.id.heroTitle)
         heroSubtitle = findViewById(R.id.heroSubtitle)
+        btnHeroOpen = findViewById(R.id.btnHeroOpen)
         clockText = findViewById(R.id.clockText)
         dateText = findViewById(R.id.dateText)
         wifiText = findViewById(R.id.wifiText)
-        lowStorageBanner = findViewById(R.id.lowStorageBanner)
         expandOverlay = findViewById(R.id.expandGlassOverlay)
+        homeWallpaperSpacer = findViewById(R.id.homeWallpaperSpacer)
+        favSection = findViewById(R.id.favSection)
+        recentSection = findViewById(R.id.recentSection)
 
         homeScroll = findViewById(R.id.homeScroll)
         appsGridContainer = findViewById(R.id.appsGridContainer)
@@ -173,7 +178,25 @@ class MainActivity : AppCompatActivity() {
         filesContainer = findViewById(R.id.filesContainer)
         cleanerContainer = findViewById(R.id.cleanerContainer)
 
-        lowStorageBanner.setOnClickListener { switchTab("cleaner") }
+        val screenWidthDp = resources.displayMetrics.widthPixels / resources.displayMetrics.density
+        dateText.visibility = if (screenWidthDp >= 940f) View.VISIBLE else View.GONE
+
+        homeScroll.post {
+            val density = resources.displayMetrics.density
+            val reservedPx = (196f * density).toInt()
+            val minSpacerPx = (150f * density).toInt()
+            val spacerHeight = (homeScroll.height - reservedPx).coerceAtLeast(minSpacerPx)
+            homeWallpaperSpacer.layoutParams = homeWallpaperSpacer.layoutParams.apply {
+                height = spacerHeight
+            }
+        }
+
+        btnHeroOpen.setOnClickListener {
+            val target = currentHeroApp ?: allApps.firstOrNull() ?: return@setOnClickListener
+            GlassExpandAnimator.expandAndRun(expandOverlay, btnHeroOpen, Prefs.isLiteMode) {
+                repo.launchApp(target.packageName)
+            }
+        }
     }
 
     private fun setupTabs() {
@@ -187,8 +210,9 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupAdapters() {
         val onFocused: (TvAppItem) -> Unit = { app ->
+            currentHeroApp = app
             heroTitle.text = app.label
-            heroSubtitle.text = if (app.isLeanback) "TV App · " + app.packageName else "Sideloaded / Mobile · " + app.packageName
+            heroSubtitle.text = if (app.isLeanback) "TV App · Hold OK for options" else "App · Hold OK for options"
         }
         val onLaunch: (TvAppItem, View) -> Unit = { app, view ->
             GlassExpandAnimator.expandAndRun(expandOverlay, view, Prefs.isLiteMode) {
@@ -221,7 +245,7 @@ class MainActivity : AppCompatActivity() {
             adapter = allAdapter
         }
         val screenDp = resources.displayMetrics.widthPixels / resources.displayMetrics.density
-        val gridSpan = if (screenDp >= 1050f) 5 else 4
+        val gridSpan = ((screenDp - 56f) / 158f).toInt().coerceIn(4, 6)
         findViewById<RecyclerView>(R.id.rvAppsGrid).apply {
             layoutManager = GridLayoutManager(this@MainActivity, gridSpan)
             descendantFocusability = RecyclerView.FOCUS_AFTER_DESCENDANTS
@@ -233,15 +257,11 @@ class MainActivity : AppCompatActivity() {
         val orig = WallpaperBlurCache.getOriginal(this)
         wallpaperView.setImageBitmap(orig)
 
-        if (Prefs.isLiteMode) {
-            blurredStrip.visibility = View.GONE
-        } else {
-            blurredStrip.visibility = View.VISIBLE
-            blurredStrip.setImageBitmap(WallpaperBlurCache.getBlurred(this))
-        }
-        val panelBg = if (Prefs.isLiteMode) R.drawable.bg_lite_panel else R.drawable.bg_glass_panel
+        // Keep wallpaper 100% razor-sharp on Home (no blurred haze wash over artwork)
+        blurredStrip.visibility = View.GONE
+
+        val panelBg = if (Prefs.isLiteMode) R.drawable.bg_lite_panel else R.drawable.bg_glass_top_bar
         findViewById<View>(R.id.topBarPanel).setBackgroundResource(panelBg)
-        findViewById<View>(R.id.heroPanel).setBackgroundResource(panelBg)
     }
 
     private fun startKeeperService() {
@@ -297,12 +317,19 @@ class MainActivity : AppCompatActivity() {
         allAdapter.submit(allApps)
         appsGridAdapter.submit(allApps)
 
-        findViewById<TextView>(R.id.emptyFavText).visibility = if (favs.isEmpty()) View.VISIBLE else View.GONE
-        findViewById<TextView>(R.id.emptyRecentText).visibility = if (recents.isEmpty()) View.VISIBLE else View.GONE
+        favSection.visibility = if (favs.isEmpty()) View.GONE else View.VISIBLE
+        recentSection.visibility = if (recents.isEmpty()) View.GONE else View.VISIBLE
 
-        allApps.firstOrNull()?.let {
+        val rvHome = findViewById<RecyclerView>(R.id.rvAllHome)
+        if (activeTab == "home") {
+            rvHome.scrollToPosition(0)
+        }
+
+        val initialApp = allApps.firstOrNull()
+        currentHeroApp = initialApp
+        initialApp?.let {
             heroTitle.text = it.label
-            heroSubtitle.text = it.packageName
+            heroSubtitle.text = if (it.isLeanback) "TV App · Hold OK for options" else "App · Hold OK for options"
         }
     }
 
@@ -316,16 +343,6 @@ class MainActivity : AppCompatActivity() {
         val connected = caps?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true ||
             caps?.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) == true
         wifiText.text = getString(if (connected) R.string.wifi_connected else R.string.wifi_offline)
-    }
-
-    private fun checkLowStorage() {
-        val freeMb = cleaner.freeStorageBytes() / (1024L * 1024L)
-        if (freeMb < Prefs.lowStorageThresholdMb) {
-            lowStorageBanner.visibility = View.VISIBLE
-            lowStorageBanner.text = getString(R.string.low_storage_warning, cleaner.formatBytes(cleaner.freeStorageBytes()))
-        } else {
-            lowStorageBanner.visibility = View.GONE
-        }
     }
 
     private fun showAppContextMenu(app: TvAppItem) {
@@ -532,7 +549,6 @@ class MainActivity : AppCompatActivity() {
                     )
                     currentCleanables = currentCleanables.filter { it.file.exists() }
                     updateMetrics()
-                    checkLowStorage()
                 }
                 .setNegativeButton(R.string.action_cancel, null)
                 .show()

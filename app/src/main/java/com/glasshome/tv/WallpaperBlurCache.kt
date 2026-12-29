@@ -25,7 +25,8 @@ object WallpaperBlurCache {
             loadScaledFromUri(context, Uri.parse(customUri), 1920, 1080)
         } else {
             val bundledOpts = BitmapFactory.Options().apply {
-                inPreferredConfig = Bitmap.Config.RGB_565
+                inPreferredConfig = Bitmap.Config.ARGB_8888
+                inScaled = false
             }
             BitmapFactory.decodeResource(context.resources, R.drawable.wallpaper_default, bundledOpts)
         }
@@ -78,7 +79,7 @@ object WallpaperBlurCache {
             }
             val opts = BitmapFactory.Options().apply {
                 inSampleSize = sample
-                inPreferredConfig = Bitmap.Config.RGB_565
+                inPreferredConfig = Bitmap.Config.ARGB_8888
             }
             context.contentResolver.openInputStream(uri)?.use {
                 BitmapFactory.decodeStream(it, null, opts)

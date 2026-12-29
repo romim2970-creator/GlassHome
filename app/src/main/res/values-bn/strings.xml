@@ -34,6 +34,7 @@
     <string name="accessibility_service_desc">টিভি আগের লঞ্চার খুললে GlassHome-এ ফিরিয়ে আনে, নির্বাচিত বাটন ধরে রাখলে সাইড প্যানেল খোলে, এবং অ্যাপ বদলালে ২৫০ms হালকা গ্লাস ফেড দেখায়।</string>
 
     <string name="low_storage_warning">স্টোরেজ কম: %1$s খালি। জায়গা খালি করতে ক্লিনার খুলুন।</string>
+    <string name="low_storage_compact">%1$s খালি · ক্লিনার</string>
     <string name="wifi_connected">ওয়াই-ফাই</string>
     <string name="wifi_offline">অফলাইন</string>
 
@@ -58,7 +59,7 @@
     <string name="cleaner_adb_hint">রুট ছাড়া ক্যাশ পরিষ্কারের ADB কমান্ড:
 adb shell pm trim-caches 1G</string>
 
-    <string name="settings_title">সেটিংস ও নিরাপত্তা</string>
+    <string name="settings_title">সেটিংস ও নিরাপত্তা (v1.1)</string>
     <string name="settings_mode_glass">ডিসপ্লে মোড: গ্লাস (ক্যাশড ব্লার)</string>
     <string name="settings_mode_lite">ডিসপ্লে মোড: লাইট (সবচেয়ে দ্রুত)</string>
     <string name="settings_language">ভাষা: বাংলা / English</string>

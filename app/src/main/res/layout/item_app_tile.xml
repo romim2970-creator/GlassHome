@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="192dp"
-    android:layout_height="108dp"
-    android:layout_marginEnd="14dp"
-    android:layout_marginBottom="14dp"
+<com.glasshome.tv.RoundedTileLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="148dp"
+    android:layout_height="83dp"
+    android:layout_marginEnd="10dp"
+    android:layout_marginBottom="10dp"
     android:background="@drawable/bg_tile_selector"
     android:clickable="true"
-    android:clipToOutline="true"
     android:focusable="true"
-    android:longClickable="true"
-    android:padding="2dp">
+    android:longClickable="true">
 
     <ImageView
         android:id="@+id/tileBanner"
@@ -20,18 +18,13 @@
 
     <ImageView
         android:id="@+id/tileIcon"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:layout_gravity="center"
-        android:layout_marginBottom="10dp"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:layout_gravity="center_horizontal|top"
+        android:layout_marginTop="13dp"
+        android:scaleType="centerCrop"
         android:contentDescription="App icon"
         android:visibility="gone" />
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="40dp"
-        android:layout_gravity="bottom"
-        android:background="#80090D14" />
 
     <TextView
         android:id="@+id/tileTitle"
@@ -39,21 +32,26 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
         android:ellipsize="end"
+        android:gravity="center"
         android:maxLines="1"
-        android:paddingStart="10dp"
-        android:paddingEnd="10dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
         android:paddingBottom="7dp"
         android:textColor="@color/text_primary"
-        android:textSize="13sp" />
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
 
     <TextView
         android:id="@+id/tileFavMark"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="top|end"
-        android:padding="8dp"
+        android:padding="6dp"
+        android:shadowColor="#CC000000"
+        android:shadowRadius="4"
         android:text="★"
-        android:textColor="@color/text_primary"
-        android:textSize="12sp"
+        android:textColor="#FFFFD480"
+        android:textSize="10sp"
         android:visibility="gone" />
-</FrameLayout>
+</com.glasshome.tv.RoundedTileLayout>

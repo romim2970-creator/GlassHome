@@ -1,11 +1,13 @@
 package com.glasshome.tv
 
+import android.graphics.Outline
 import android.os.Handler
 import android.os.Looper
 import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewOutlineProvider
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
@@ -37,6 +39,7 @@ class TileAdapter(
     override fun getItemCount(): Int = items.size
 
     inner class TileVH(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        private val roundedRoot: RoundedTileLayout? = itemView as? RoundedTileLayout
         private val banner: ImageView = itemView.findViewById(R.id.tileBanner)
         private val icon: ImageView = itemView.findViewById(R.id.tileIcon)
         private val title: TextView = itemView.findViewById(R.id.tileTitle)
@@ -44,6 +47,19 @@ class TileAdapter(
 
         private var longPressTriggered = false
         private var holdRunnable: Runnable? = null
+
+        init {
+            // Smooth rounded corners on mobile/sideloaded app icons so there is no sharp square-in-round look
+            val iconRadiusPx = itemView.resources.displayMetrics.density * 11f
+            icon.outlineProvider = object : ViewOutlineProvider() {
+                override fun getOutline(view: View, outline: Outline) {
+                    if (view.width > 0 && view.height > 0) {
+                        outline.setRoundRect(0, 0, view.width, view.height, iconRadiusPx)
+                    }
+                }
+            }
+            icon.clipToOutline = true
+        }
 
         private fun cancelHold() {
             holdRunnable?.let { handler.removeCallbacks(it) }
@@ -53,21 +69,27 @@ class TileAdapter(
         fun bind(item: TvAppItem) {
             title.text = item.label
             favMark.visibility = if (item.isFavorite) View.VISIBLE else View.GONE
+            roundedRoot?.setTileFocused(itemView.hasFocus())
 
             if (item.banner != null) {
+                // Pure clean full-bleed banner artwork: no black bar, no duplicate text over logo
                 banner.setImageDrawable(item.banner)
                 banner.visibility = View.VISIBLE
                 icon.visibility = View.GONE
+                title.visibility = View.GONE
             } else {
+                // Clean curved icon tile for sideloaded mobile apps
                 banner.visibility = View.GONE
                 icon.visibility = View.VISIBLE
                 icon.setImageDrawable(item.icon)
+                title.visibility = View.VISIBLE
             }
 
             itemView.setOnFocusChangeListener { v, hasFocus ->
                 if (!hasFocus) cancelHold()
-                val scale = if (hasFocus) 1.1f else 1.0f
-                val duration = if (Prefs.isLiteMode) 0L else 130L
+                roundedRoot?.setTileFocused(hasFocus)
+                val scale = if (hasFocus) 1.07f else 1.0f
+                val duration = if (Prefs.isLiteMode) 0L else 120L
                 v.animate().scaleX(scale).scaleY(scale).setDuration(duration).start()
                 v.elevation = if (hasFocus) 12f else 2f
                 if (hasFocus) onFocused(item)

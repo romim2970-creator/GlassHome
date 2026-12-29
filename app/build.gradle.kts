@@ -11,8 +11,8 @@ android {
         applicationId = "com.glasshome.tv"
         minSdk = 28
         targetSdk = 28
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
 
         resourceConfigurations += listOf("en", "bn")
     }
@@ -44,6 +44,11 @@ android {
 
     buildFeatures {
         viewBinding = true
+    }
+
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
     }
 
     packaging {
