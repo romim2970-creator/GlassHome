@@ -46,11 +46,6 @@ android {
         viewBinding = true
     }
 
-    lint {
-        checkReleaseBuilds = false
-        abortOnError = false
-    }
-
     packaging {
         resources {
             excludes += setOf(
