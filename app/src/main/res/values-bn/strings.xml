@@ -59,7 +59,7 @@
     <string name="cleaner_adb_hint">রুট ছাড়া ক্যাশ পরিষ্কারের ADB কমান্ড:
 adb shell pm trim-caches 1G</string>
 
-    <string name="settings_title">সেটিংস ও নিরাপত্তা (v1.1)</string>
+    <string name="settings_title">সেটিংস ও নিরাপত্তা (v1.2)</string>
     <string name="settings_mode_glass">ডিসপ্লে মোড: গ্লাস (ক্যাশড ব্লার)</string>
     <string name="settings_mode_lite">ডিসপ্লে মোড: লাইট (সবচেয়ে দ্রুত)</string>
     <string name="settings_language">ভাষা: বাংলা / English</string>

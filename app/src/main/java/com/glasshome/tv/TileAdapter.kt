@@ -88,10 +88,9 @@ class TileAdapter(
             itemView.setOnFocusChangeListener { v, hasFocus ->
                 if (!hasFocus) cancelHold()
                 roundedRoot?.setTileFocused(hasFocus)
-                val scale = if (hasFocus) 1.07f else 1.0f
-                val duration = if (Prefs.isLiteMode) 0L else 120L
+                val scale = if (hasFocus) 1.06f else 1.0f
+                val duration = if (Prefs.isLiteMode) 0L else 70L
                 v.animate().scaleX(scale).scaleY(scale).setDuration(duration).start()
-                v.elevation = if (hasFocus) 12f else 2f
                 if (hasFocus) onFocused(item)
             }
 

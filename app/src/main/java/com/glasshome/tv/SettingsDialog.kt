@@ -139,6 +139,7 @@ object SettingsDialog {
     }
 
     private fun returnToOriginalLauncher(context: Context, repo: AppRepository) {
+        HomeSwitchState.allowStockUntilNextAppOrHome = true
         val stockPkg = repo.findStockHomePackage()
         if (stockPkg.isNotBlank()) {
             val launch = context.packageManager.getLaunchIntentForPackage(stockPkg)

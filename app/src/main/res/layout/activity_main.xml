@@ -37,93 +37,94 @@
         android:paddingEnd="20dp"
         android:paddingBottom="10dp">
 
-        <!-- Compact 720p-safe glass navigation bar -->
+        <!-- Roomy 720p-safe glass capsule navigation bar -->
         <LinearLayout
             android:id="@+id/topBarPanel"
             android:layout_width="match_parent"
-            android:layout_height="44dp"
+            android:layout_height="54dp"
             android:background="@drawable/bg_glass_top_bar"
             android:descendantFocusability="afterDescendants"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingStart="8dp"
-            android:paddingEnd="8dp">
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp">
 
             <Button
                 android:id="@+id/tabHome"
                 android:layout_width="wrap_content"
-                android:layout_height="30dp"
+                android:layout_height="38dp"
                 android:background="@drawable/bg_tab_selector"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
-                android:paddingStart="11dp"
-                android:paddingEnd="11dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
                 android:text="@string/tab_home"
                 android:textAllCaps="false"
                 android:textColor="@color/text_primary"
-                android:textSize="12sp">
+                android:textSize="13sp"
+                android:textStyle="bold">
                 <requestFocus />
             </Button>
 
             <Button
                 android:id="@+id/tabApps"
                 android:layout_width="wrap_content"
-                android:layout_height="30dp"
-                android:layout_marginStart="3dp"
+                android:layout_height="38dp"
+                android:layout_marginStart="4dp"
                 android:background="@drawable/bg_tab_selector"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
-                android:paddingStart="11dp"
-                android:paddingEnd="11dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
                 android:text="@string/tab_apps"
                 android:textAllCaps="false"
                 android:textColor="@color/text_primary"
-                android:textSize="12sp" />
+                android:textSize="13sp" />
 
             <Button
                 android:id="@+id/tabInputs"
                 android:layout_width="wrap_content"
-                android:layout_height="30dp"
-                android:layout_marginStart="3dp"
+                android:layout_height="38dp"
+                android:layout_marginStart="4dp"
                 android:background="@drawable/bg_tab_selector"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
-                android:paddingStart="11dp"
-                android:paddingEnd="11dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
                 android:text="@string/tab_inputs"
                 android:textAllCaps="false"
                 android:textColor="@color/text_primary"
-                android:textSize="12sp" />
+                android:textSize="13sp" />
 
             <Button
                 android:id="@+id/tabFiles"
                 android:layout_width="wrap_content"
-                android:layout_height="30dp"
-                android:layout_marginStart="3dp"
+                android:layout_height="38dp"
+                android:layout_marginStart="4dp"
                 android:background="@drawable/bg_tab_selector"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
-                android:paddingStart="11dp"
-                android:paddingEnd="11dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
                 android:text="@string/tab_files"
                 android:textAllCaps="false"
                 android:textColor="@color/text_primary"
-                android:textSize="12sp" />
+                android:textSize="13sp" />
 
             <Button
                 android:id="@+id/tabCleaner"
                 android:layout_width="wrap_content"
-                android:layout_height="30dp"
-                android:layout_marginStart="3dp"
+                android:layout_height="38dp"
+                android:layout_marginStart="4dp"
                 android:background="@drawable/bg_tab_selector"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
-                android:paddingStart="11dp"
-                android:paddingEnd="11dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
                 android:text="@string/tab_cleaner"
                 android:textAllCaps="false"
                 android:textColor="@color/text_primary"
-                android:textSize="12sp" />
+                android:textSize="13sp" />
 
             <View
                 android:layout_width="0dp"
@@ -138,43 +139,43 @@
                 android:maxLines="1"
                 android:text="@string/wifi_connected"
                 android:textColor="@color/text_secondary"
-                android:textSize="11sp" />
+                android:textSize="12sp" />
 
             <TextView
                 android:id="@+id/dateText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
+                android:layout_marginStart="12dp"
                 android:maxLines="1"
                 android:textColor="@color/text_secondary"
-                android:textSize="11sp"
+                android:textSize="12sp"
                 android:visibility="gone" />
 
             <TextView
                 android:id="@+id/clockText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
+                android:layout_marginStart="12dp"
                 android:fontFeatureSettings="tnum"
                 android:maxLines="1"
                 android:textColor="@color/text_primary"
-                android:textSize="13sp"
+                android:textSize="15sp"
                 android:textStyle="bold" />
 
             <Button
                 android:id="@+id/btnSettings"
                 android:layout_width="wrap_content"
-                android:layout_height="30dp"
-                android:layout_marginStart="8dp"
+                android:layout_height="38dp"
+                android:layout_marginStart="10dp"
                 android:background="@drawable/bg_action_button"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
-                android:paddingStart="11dp"
-                android:paddingEnd="11dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
                 android:text="@string/tab_settings"
                 android:textAllCaps="false"
                 android:textColor="@color/text_primary"
-                android:textSize="12sp" />
+                android:textSize="13sp" />
         </LinearLayout>
 
         <!-- HOME TAB: open wallpaper center + floating hero + clean rounded bottom dock -->

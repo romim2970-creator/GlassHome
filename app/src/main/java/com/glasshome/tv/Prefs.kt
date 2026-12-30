@@ -61,7 +61,7 @@ object Prefs {
         set(value) = sp.edit().putBoolean(KEY_LITE_MODE, value).apply()
 
     var overlaysEnabled: Boolean
-        get() = sp.getBoolean(KEY_OVERLAYS, true)
+        get() = sp.getBoolean(KEY_OVERLAYS, false)
         set(value) = sp.edit().putBoolean(KEY_OVERLAYS, value).apply()
 
     var localeCode: String

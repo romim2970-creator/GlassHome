@@ -7,6 +7,12 @@ import android.os.Looper
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
 
+object HomeSwitchState {
+    @Volatile var allowStockUntilNextAppOrHome: Boolean = false
+    @Volatile var lastHomePressMs: Long = 0L
+    @Volatile var lastStockBounceMs: Long = 0L
+}
+
 class HomeGuardAccessibilityService : AccessibilityService() {
 
     private lateinit var transitionOverlay: TransitionOverlay
@@ -29,18 +35,35 @@ class HomeGuardAccessibilityService : AccessibilityService() {
         if (pkg == packageName || pkg == "android" || pkg == "com.android.systemui") return
 
         val stockPkg = Prefs.stockLauncherPackage
-        // Bounce straight back if TV forces original launcher
+        val now = android.os.SystemClock.elapsedRealtime()
+
         if (stockPkg.isNotBlank() && pkg == stockPkg) {
+            // Double-press Home lets the user stay peacefully in their original stock launcher
+            if (HomeSwitchState.allowStockUntilNextAppOrHome) {
+                lastPackage = pkg
+                return
+            }
+            if (now - HomeSwitchState.lastStockBounceMs in 1..900L) {
+                HomeSwitchState.allowStockUntilNextAppOrHome = true
+                HomeSwitchState.lastStockBounceMs = 0L
+                lastPackage = pkg
+                return
+            }
+            HomeSwitchState.lastStockBounceMs = now
             val backHome = Intent(this, MainActivity::class.java).apply {
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             }
             startActivity(backHome)
             return
         }
 
-        if (pkg != lastPackage) {
+        // Opening any regular app clears the temporary stock-launcher bypass so next 1x Home opens GlassHome
+        if (pkg != stockPkg && pkg != lastPackage) {
+            HomeSwitchState.allowStockUntilNextAppOrHome = false
             lastPackage = pkg
-            transitionOverlay.flash()
+            if (Prefs.overlaysEnabled && !Prefs.isLiteMode) {
+                transitionOverlay.flash()
+            }
         }
     }
 

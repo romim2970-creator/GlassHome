@@ -104,12 +104,27 @@ class MainActivity : AppCompatActivity() {
 
         CrashGuard.markHealthyLaunch()
         handleIncomingIntent(intent)
-        refreshApps()
+        refreshApps(forceReload = true)
         updateClockAndWifi()
     }
 
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
+        // Double-pressing Home within 650ms opens the original stock launcher cleanly
+        val isHomePress = intent?.action == Intent.ACTION_MAIN &&
+            intent.hasCategory(Intent.CATEGORY_HOME)
+        if (isHomePress) {
+            val now = android.os.SystemClock.elapsedRealtime()
+            val prev = HomeSwitchState.lastHomePressMs
+            if (prev > 0L && now - prev < 650L) {
+                HomeSwitchState.lastHomePressMs = 0L
+                openOriginalStockLauncher()
+                return
+            }
+            HomeSwitchState.lastHomePressMs = now
+            HomeSwitchState.allowStockUntilNextAppOrHome = false
+            switchTab("home")
+        }
         handleIncomingIntent(intent)
     }
 
@@ -125,7 +140,10 @@ class MainActivity : AppCompatActivity() {
             wallpaperReceiver,
             IntentFilter(WallpaperSyncServer.ACTION_WALLPAPER_UPDATED)
         )
-        refreshApps()
+        // Avoid expensive synchronous icon reloads on every return Home (keeps TV snappy!)
+        if (allApps.isEmpty()) {
+            refreshApps(forceReload = true)
+        }
         updateClockAndWifi()
     }
 
@@ -193,10 +211,26 @@ class MainActivity : AppCompatActivity() {
 
         btnHeroOpen.setOnClickListener {
             val target = currentHeroApp ?: allApps.firstOrNull() ?: return@setOnClickListener
-            GlassExpandAnimator.expandAndRun(expandOverlay, btnHeroOpen, Prefs.isLiteMode) {
-                repo.launchApp(target.packageName)
-            }
+            HomeSwitchState.allowStockUntilNextAppOrHome = false
+            repo.launchApp(target.packageName)
         }
+    }
+
+    private fun openOriginalStockLauncher() {
+        HomeSwitchState.allowStockUntilNextAppOrHome = true
+        val stockPkg = repo.findStockHomePackage()
+        if (stockPkg.isNotBlank()) {
+            val launch = packageManager.getLaunchIntentForPackage(stockPkg)
+                ?: Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setPackage(stockPkg)
+            launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            try {
+                startActivity(launch)
+                Toast.makeText(this, "Original Launcher", Toast.LENGTH_SHORT).show()
+                return
+            } catch (_: Exception) {}
+        }
+        val fallback = Intent(Settings.ACTION_HOME_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        try { startActivity(fallback) } catch (_: Exception) {}
     }
 
     private fun setupTabs() {
@@ -214,10 +248,10 @@ class MainActivity : AppCompatActivity() {
             heroTitle.text = app.label
             heroSubtitle.text = if (app.isLeanback) "TV App · Hold OK for options" else "App · Hold OK for options"
         }
-        val onLaunch: (TvAppItem, View) -> Unit = { app, view ->
-            GlassExpandAnimator.expandAndRun(expandOverlay, view, Prefs.isLiteMode) {
-                repo.launchApp(app.packageName)
-            }
+        // Instant launch (no blocking overlay animation so apps open fast with zero stutter!)
+        val onLaunch: (TvAppItem, View) -> Unit = { app, _ ->
+            HomeSwitchState.allowStockUntilNextAppOrHome = false
+            repo.launchApp(app.packageName)
         }
         val onLongPress: (TvAppItem) -> Unit = { showAppContextMenu(it) }
 
@@ -228,18 +262,27 @@ class MainActivity : AppCompatActivity() {
 
         findViewById<RecyclerView>(R.id.rvFavorites).apply {
             layoutManager = LinearLayoutManager(this@MainActivity, RecyclerView.HORIZONTAL, false)
+            setHasFixedSize(true)
+            setItemViewCacheSize(16)
+            itemAnimator = null
             isNestedScrollingEnabled = false
             descendantFocusability = RecyclerView.FOCUS_AFTER_DESCENDANTS
             adapter = favAdapter
         }
         findViewById<RecyclerView>(R.id.rvRecent).apply {
             layoutManager = LinearLayoutManager(this@MainActivity, RecyclerView.HORIZONTAL, false)
+            setHasFixedSize(true)
+            setItemViewCacheSize(16)
+            itemAnimator = null
             isNestedScrollingEnabled = false
             descendantFocusability = RecyclerView.FOCUS_AFTER_DESCENDANTS
             adapter = recentAdapter
         }
         findViewById<RecyclerView>(R.id.rvAllHome).apply {
             layoutManager = LinearLayoutManager(this@MainActivity, RecyclerView.HORIZONTAL, false)
+            setHasFixedSize(true)
+            setItemViewCacheSize(24)
+            itemAnimator = null
             isNestedScrollingEnabled = false
             descendantFocusability = RecyclerView.FOCUS_AFTER_DESCENDANTS
             adapter = allAdapter
@@ -248,6 +291,9 @@ class MainActivity : AppCompatActivity() {
         val gridSpan = ((screenDp - 56f) / 158f).toInt().coerceIn(4, 6)
         findViewById<RecyclerView>(R.id.rvAppsGrid).apply {
             layoutManager = GridLayoutManager(this@MainActivity, gridSpan)
+            setHasFixedSize(true)
+            setItemViewCacheSize(24)
+            itemAnimator = null
             descendantFocusability = RecyclerView.FOCUS_AFTER_DESCENDANTS
             adapter = appsGridAdapter
         }
@@ -307,25 +353,34 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun refreshApps() {
-        allApps = repo.loadAllApps()
-        val favs = repo.getFavorites(allApps)
-        val recents = repo.getRecent(allApps)
+    private fun refreshApps(forceReload: Boolean = false) {
+        if (!forceReload && allApps.isNotEmpty()) {
+            applyAppLists(allApps)
+            return
+        }
+        Thread {
+            val loaded = repo.loadAllApps()
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                allApps = loaded
+                applyAppLists(loaded)
+            }
+        }.start()
+    }
+
+    private fun applyAppLists(loaded: List<TvAppItem>) {
+        val favs = repo.getFavorites(loaded)
+        val recents = repo.getRecent(loaded)
 
         favAdapter.submit(favs)
         recentAdapter.submit(recents)
-        allAdapter.submit(allApps)
-        appsGridAdapter.submit(allApps)
+        allAdapter.submit(loaded)
+        appsGridAdapter.submit(loaded)
 
         favSection.visibility = if (favs.isEmpty()) View.GONE else View.VISIBLE
         recentSection.visibility = if (recents.isEmpty()) View.GONE else View.VISIBLE
 
-        val rvHome = findViewById<RecyclerView>(R.id.rvAllHome)
-        if (activeTab == "home") {
-            rvHome.scrollToPosition(0)
-        }
-
-        val initialApp = allApps.firstOrNull()
+        val initialApp = loaded.firstOrNull()
         currentHeroApp = initialApp
         initialApp?.let {
             heroTitle.text = it.label
@@ -361,14 +416,14 @@ class MainActivity : AppCompatActivity() {
             .setItems(actions) { _, which ->
                 when (which) {
                     0 -> repo.launchApp(app.packageName)
-                    1 -> { Prefs.toggleFavorite(app.packageName); refreshApps() }
-                    2 -> { Prefs.moveApp(app.packageName, -1, allApps.map { it.packageName }); refreshApps() }
-                    3 -> { Prefs.moveApp(app.packageName, +1, allApps.map { it.packageName }); refreshApps() }
+                    1 -> { Prefs.toggleFavorite(app.packageName); refreshApps(forceReload = true) }
+                    2 -> { Prefs.moveApp(app.packageName, -1, allApps.map { it.packageName }); refreshApps(forceReload = true) }
+                    3 -> { Prefs.moveApp(app.packageName, +1, allApps.map { it.packageName }); refreshApps(forceReload = true) }
                     4 -> {
                         val h = Prefs.hidden
                         h.add(app.packageName)
                         Prefs.hidden = h
-                        refreshApps()
+                        refreshApps(forceReload = true)
                     }
                     5 -> repo.openAppInfo(app.packageName)
                     6 -> repo.uninstallApp(app.packageName)
@@ -581,10 +636,10 @@ class MainActivity : AppCompatActivity() {
             },
             onUnhideAll = {
                 Prefs.hidden = mutableSetOf()
-                refreshApps()
+                refreshApps(forceReload = true)
             },
             onAppsChanged = {
-                refreshApps()
+                refreshApps(forceReload = true)
             }
         )
     }
